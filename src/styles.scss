@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+
+  background-color: rgba(0, 0, 0, .1);
+}
+
+h3 {
+  font-weight: bold !important;
+}
+
+tr.dx-data-row {
+  border-bottom: 1px solid rgba(0, 0, 0, .1) !important;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+
+  &:hover {
+    transition: all 0.3s ease 0s;
+    background-color: rgb(45, 109, 163);
+    color: rgba(255, 255, 255, 1)!important;
+  }
+}

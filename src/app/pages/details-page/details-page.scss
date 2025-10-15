@@ -1,0 +1,138 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  padding: 2rem 0;
+}
+
+.header {
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+  color: rgb(45, 109, 163);
+
+  padding: 12px 0;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 5px 5px 10px 5px rgba(0, 0, 0, 0.3);
+}
+
+.content {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.back-btn {
+  width: 100px;
+}
+
+
+.side-bar {
+  flex: 1 1 40%;
+  padding: 1rem;
+  border-radius: 12px;
+  max-height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  background-color: #fff;
+  box-shadow: 5px 5px 10px 5px rgba(0, 0, 0, 0.3);
+
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+
+    span:first-child {
+      font-weight: bold;
+    }
+
+    span:last-child {
+      color: rgb(45, 109, 163);
+    }
+  }
+
+}
+
+.main-content {
+  padding: 1rem;
+  border-radius: 12px;
+  width: 100%;
+
+  background-color: #fff;
+  box-shadow: 5px 5px 10px 5px rgba(0, 0, 0, 0.3);
+}
+
+.description {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__item {
+    display: flex;
+    gap: 1rem;
+
+    span:first-child {
+      font-weight: bold;
+    }
+
+    span:last-child {
+      color: rgb(45, 109, 163);
+    }
+  }
+}
+
+.employee {
+  margin-top: 3rem;
+  display: flex;
+  gap: 3rem;
+
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+
+  &__item {
+    display: flex;
+    gap: .5rem;
+
+    span:first-child {
+      min-width: 1.5rem;
+      font-weight: bold;
+    }
+
+
+    span:last-child {
+      color: rgb(45, 109, 163);
+    }
+  }
+}
+
+.error-text {
+  color: rgba(255, 10, 10, .7 );
+  font-weight: bold;
+}
+
+.not-found {
+  color: rgba(255, 10, 10, .7 );
+  font-weight: bold;
+  font-size: 44px;
+  text-align: center;
+  padding-top: 30px;
+}

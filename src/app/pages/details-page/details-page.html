@@ -1,0 +1,106 @@
+@let item = itemData();
+
+@if (item) {
+  <main>
+    <div class="container">
+      <dx-button
+        class="back-btn"
+        type="default"
+        stylingMode="text"
+        (onClick)="backClicked()"
+        text="↩️ Назад">
+      </dx-button>
+      <div class="header">
+        🔹 {{ item.projectName }} 🔹
+      </div>
+      <div class="content">
+        <aside class="side-bar">
+          <div class="side-bar__item">
+            <span>
+              Id Магазина:
+            </span>
+            <span>
+              {{item.storeId}}
+            </span>
+          </div>
+          <div class="side-bar__item">
+            <span>
+              Колиичество сотрудников :
+            </span>
+            <span>
+              {{item.merchs.length}}
+            </span>
+          </div>
+          <div class="side-bar__item">
+            <span>
+              Адрес магазина:
+            </span>
+            <span>
+              {{item.fullAddress}}
+            </span>
+          </div>
+        </aside>
+        <div class="main-content">
+          <h3>Информация о магазине</h3>
+          <div class="description">
+            <div class="description__item">
+              <span>Код TT:</span>
+              <span>{{ item.projectStoreCode }}</span>
+            </div>
+            <div class="description__item">
+              <span>Территория:</span>
+              <span>{{ item.projectBranchLike }}</span>
+            </div>
+            <div class="description__item">
+              <span>Сеть:</span>
+              <span>{{ item.chainName }}</span>
+            </div>
+          </div>
+          <div class="employee">
+            @if (item.merchs.length && item.supervisors.length) {
+              @if (item.merchs.length) {
+                <div class="employee__item">
+                  <h3>Сотрудники</h3>
+                  <div class="list">
+                    @for (merch of item.merchs; track merch.id; let index = $index) {
+                      <div class="list__item">
+                        <span>{{index + 1}}.</span>
+                        <span>{{merch.fullName}}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+              @if (item.supervisors.length) {
+                <div class="employee__item">
+                  <h3>Супервизоры</h3>
+                  <div class="list">
+                    @for (supervisor of item.supervisors; track supervisor.id; let index = $index) {
+                      <div class="list__item">
+                        <span>{{index + 1}}.</span>
+                        <span>{{supervisor.fullName}}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            } @else {
+              <span  class="error-text">Сотрудники не добавлены</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+} @else {
+  <div class="not-found">
+    <div class="not-found__title">Магазин не найден 🤷</div>
+    <dx-button
+      class="not-found__btn"
+      type="default"
+      stylingMode="text"
+      (onClick)="goToMainPage()"
+      text="↩️ На главную">
+    </dx-button>
+  </div>
+}

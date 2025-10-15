@@ -1,0 +1,34 @@
+<dx-data-grid
+  (onCellClick)="handleEvent($event)"
+  [allowColumnResizing]="true"
+  [dataSource]="dataItems()"
+  [showBorders]="true"
+  id="dataGrid"
+  keyExpr="storeId">
+  <dxi-column [width]="70" caption='Id TT' dataField="storeId"></dxi-column>
+  <dxi-column caption='Код ТТ' cellTemplate="cellTemplate" dataField="projectStoreCode"></dxi-column>
+  <dxi-column [width]="140" caption='Проект' cellTemplate="cellTemplate" dataField="projectName"></dxi-column>
+  <dxi-column [width]="90" caption='Сеть' cellTemplate="cellTemplate" dataField="chainName"></dxi-column>
+  <dxi-column [width]="250" caption='Адрес' cellTemplate="cellTemplate" dataField="fullAddress"></dxi-column>
+  <dxi-column [width]="200" caption='Регион' cellTemplate="cellTemplate" dataField="region"></dxi-column>
+  <dxi-column caption='Город' cellTemplate="cellTemplate" dataField="city"></dxi-column>
+  <dxi-column caption='Улица' cellTemplate="cellTemplate" dataField="street"></dxi-column>
+  <dxi-column caption='Территория' cellTemplate="cellTemplate" dataField="projectBranchLike"></dxi-column>
+  <dxi-column caption='TR-Территория' cellTemplate="cellTemplate" dataField="trBranchLike"></dxi-column>
+  <dxi-column caption='Канал' cellTemplate="cellTemplate" dataField="projectSaleChannelLike"></dxi-column>
+  <dxi-column caption='Внешний код TT' cellTemplate="cellTemplate" dataField="projectStoreExternalCodeLike"></dxi-column>
+
+
+  <dxo-filter-row [visible]="true"></dxo-filter-row>
+  <dxo-search-panel [visible]="true"></dxo-search-panel>
+
+
+  <div *dxTemplate="let cellInfo of 'cellTemplate'">
+    <div class='cell'>
+      {{cellInfo.value}}
+    </div>
+  </div>
+</dx-data-grid>
+
+
+
